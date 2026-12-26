@@ -1,5 +1,7 @@
 # Krikbuzz Live
 
+**Live Demo:** [https://krikbuzz-live-1695.ai.studio](https://krikbuzz-live-1695.ai.studio)
+
 A real-time, mobile-first cricket match centre with ball-by-ball WebSocket streaming, reconnect replay, over predictions and leaderboard, rate-limited moderated fan chat, and Gemini-powered commentary, grounded Q&A, and innings highlights.
 
 ## Features
