@@ -1,13 +1,13 @@
 import crypto from 'crypto';
-import type { BallEvent, ExtraType, WicketType } from '../src/shared/types';
+import type { BallEvent, ExtraType, WicketType } from '../src/shared/types.ts';
 import {
   computeMatchScorecard,
   getCompletedOverRuns,
   scorePrediction,
-} from '../src/shared/cricket';
-import { generateBallCommentary, generateInningsSummary } from './ai';
-import { store } from './store';
-import { wsHub } from './wsHub';
+} from '../src/shared/cricket.ts';
+import { generateBallCommentary, generateInningsSummary } from './ai.ts';
+import { store } from './store.ts';
+import { wsHub } from './wsHub.ts';
 
 export type ForcedOutcome = '0' | '1' | '2' | '3' | '4' | '6' | 'W' | 'wd' | 'nb';
 

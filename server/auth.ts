@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import type { Request, Response, NextFunction } from 'express';
-import type { PublicUser, UserRole } from '../src/shared/types';
+import type { PublicUser, UserRole } from '../src/shared/types.ts';
 
 export interface StoredUser extends PublicUser {
   passwordHash: string;

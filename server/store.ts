@@ -10,9 +10,10 @@ import type {
   PredictionBucket,
   PredictionRecord,
   TeamInfo,
-} from '../src/shared/types';
-import { computeLeaderboard, computeMatchScorecard } from '../src/shared/cricket';
-import { hashPassword, type StoredUser } from './auth';
+} from '../src/shared/types.ts';
+import { computeLeaderboard, computeMatchScorecard } from '../src/shared/cricket.ts';
+import { hashPassword } from './auth.ts';
+import type { StoredUser } from './auth.ts';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.join(DATA_DIR, 'krikbuzz-store.json');

@@ -1,7 +1,7 @@
 import type http from 'http';
 import { WebSocketServer, WebSocket } from 'ws';
-import type { BallEvent, ServerWsMessage } from '../src/shared/types';
-import { store } from './store';
+import type { BallEvent, ServerWsMessage } from '../src/shared/types.ts';
+import { store } from './store.ts';
 
 interface LiveSocket extends WebSocket {
   isAlive?: boolean;

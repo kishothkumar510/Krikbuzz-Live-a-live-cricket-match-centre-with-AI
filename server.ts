@@ -4,29 +4,29 @@ import http from 'http';
 import path from 'path';
 import fs from 'fs';
 import { z } from 'zod';
-import { createServer as createViteServer } from 'vite';
 import {
   buildMatchFactSheet,
   computeMatchScorecard,
   isOverLocked,
   PREDICTION_BUCKETS,
-} from './src/shared/cricket';
-import type { PredictionBucket } from './src/shared/types';
+} from './src/shared/cricket.ts';
+import type { PredictionBucket } from './src/shared/types.ts';
 import {
   createAuthMiddleware,
   hashPassword,
   issueToken,
   toPublicUser,
   verifyPassword,
-  type AuthenticatedRequest,
-} from './server/auth';
-import { askTheMatch, moderateChatMessage } from './server/ai';
-import { simulator, type ForcedOutcome } from './server/simulator';
-import { store } from './server/store';
-import { wsHub } from './server/wsHub';
+} from './server/auth.ts';
+import type { AuthenticatedRequest } from './server/auth.ts';
+import { askTheMatch, moderateChatMessage } from './server/ai.ts';
+import { simulator } from './server/simulator.ts';
+import type { ForcedOutcome } from './server/simulator.ts';
+import { store } from './server/store.ts';
+import { wsHub } from './server/wsHub.ts';
 
 const PORT = Number(process.env.PORT || 3000);
-const isProduction = process.env.NODE_ENV === 'production';
+const isProduction = process.env.NODE_ENV !== 'development';
 
 // Rate limit map: userId -> array of epoch ms timestamps (max 5 msgs per 10s window)
 const CHAT_WINDOW_MS = 10_000;
@@ -400,6 +400,7 @@ async function bootstrap() {
       }
     });
   } else {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

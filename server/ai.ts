@@ -1,5 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
-import type { BallEvent, InningsHighlight, InningsScorecard, MatchFactSheet } from '../src/shared/types';
+import type { BallEvent, InningsHighlight, InningsScorecard, MatchFactSheet } from '../src/shared/types.ts';
 
 const MODEL = 'gemini-helium';
 

@@ -12,7 +12,7 @@ import type {
   PredictionBucket,
   PredictionRecord,
   TeamInfo,
-} from './types';
+} from './types.ts';
 
 export const PREDICTION_BUCKETS: readonly PredictionBucket[] = ['0-5', '6-10', '11+'] as const;
 
